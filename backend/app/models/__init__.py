@@ -11,6 +11,10 @@ from app.models.plan import Plan
 from app.models.subscription import Subscription
 from app.models.subscription_request import SubscriptionRequest
 from app.models.organization_suspension import OrganizationSuspension
+from app.models.client import Client
+from app.models.interaction import Interaction
+from app.models.legal_case import LegalCase
+from app.models.case_history import CaseHistory
 
 __all__ = [
     "Base",
@@ -27,4 +31,8 @@ __all__ = [
     "Subscription",
     "SubscriptionRequest",
     "OrganizationSuspension",
+    "Client",
+    "Interaction",
+    "LegalCase",
+    "CaseHistory",
 ]

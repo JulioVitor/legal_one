@@ -62,6 +62,7 @@ services:
       SEED_ORG_NAME: ${SEED_ORG_NAME:-Escritório Demo}
       SEED_ORG_SLUG: ${SEED_ORG_SLUG:-demo}
       SEED_ORG_DOCUMENT: ${SEED_ORG_DOCUMENT:-00000000000191}
+      DOCUMENT_ENCRYPTION_KEY: ${DOCUMENT_ENCRYPTION_KEY:?defina DOCUMENT_ENCRYPTION_KEY no .env}
     volumes:
       - ./backend:/app:Z
     command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
@@ -76,6 +77,7 @@ services:
       timeout: 4s
       retries: 10
       start_period: 15s
+    
 
   frontend:
     build:

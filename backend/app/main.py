@@ -13,6 +13,9 @@ from app.core.config import get_settings
 from app.core.health_router import router as health_router
 from app.core.plan_guard import PlanGuardMiddleware
 from app.api.platform.router import router as platform_router
+from app.api.clients.router import router as clients_router
+from app.api.cases.router import router as cases_router
+from app.api.dashboard.router import router as dashboard_router
 
 def create_app() -> FastAPI:
     settings = get_settings()
@@ -35,7 +38,7 @@ def create_app() -> FastAPI:
     # Ordem: TenantContext (set org) → PlanGuard (usa org)
     app.add_middleware(PlanGuardMiddleware)
     app.add_middleware(TenantContextMiddleware)
-
+    app.include_router(dashboard_router, prefix="/api")
     app.include_router(health_router, prefix="/api")
     app.include_router(auth_router, prefix="/api")
     app.include_router(roles_router, prefix="/api")
@@ -44,6 +47,8 @@ def create_app() -> FastAPI:
     app.include_router(prof_reg_router, prefix="/api")
     app.include_router(billing_router, prefix="/api")
     app.include_router(platform_router, prefix="/api")
+    app.include_router(clients_router, prefix="/api")
+    app.include_router(cases_router, prefix="/api")
 
     
     return app

@@ -8,6 +8,9 @@ from app.core.dsn import build_postgres_dsn
 
 
 class Settings(BaseSettings):
+    """Configuração via variáveis de ambiente. Segredos não têm valor padrão:
+    se faltarem, a aplicação não sobe (falha rápida)."""
+
     model_config = SettingsConfigDict(extra="ignore")
 
     app_env: Literal["development", "production", "test"] = "development"
@@ -33,50 +36,8 @@ class Settings(BaseSettings):
     access_token_ttl_minutes: int = 15
     refresh_token_ttl_days: int = 7
 
-    @property
-    def is_production(self) -> bool:
-        return self.app_env == "production"
-
-    @property
-    def postgres_dsn(self) -> str:
-        return build_postgres_dsn(
-            host=self.postgres_host,
-            port=self.postgres_port,
-            db=self.postgres_db,
-            user=self.postgres_app_user,
-            password=self.postgres_app_password.get_secret_value(),
-        )
-
-    @property
-    def postgres_migration_dsn(self) -> str:
-        return build_postgres_dsn(
-            host=self.postgres_host,
-            port=self.postgres_port,
-            db=self.postgres_db,
-            user=self.postgres_user,
-            password=self.postgres_password.get_secret_value(),
-        )
-    """Configuração via variáveis de ambiente. Segredos não têm valor padrão:
-    se faltarem, a aplicação não sobe (falha rápida)."""
-
-    model_config = SettingsConfigDict(extra="ignore")
-
-    app_env: Literal["development", "production", "test"] = "development"
-
-    # Postgres: conexão "admin" (superuser, usada pelo Alembic)
-    postgres_host: str = "postgres"
-    postgres_port: int = 5432
-    postgres_db: str
-    postgres_user: str
-    postgres_password: SecretStr
-
-    # Postgres: conexão da aplicação (role com RLS, sem BYPASSRLS)
-    postgres_app_user: str = "legalone_app"
-    postgres_app_password: SecretStr
-
-    redis_host: str = "redis"
-    redis_port: int = 6379
-    redis_password: SecretStr
+    # Cifra de documentos (CPF/CNPJ) — Fase 3
+    document_encryption_key: SecretStr
 
     @property
     def is_production(self) -> bool:
